@@ -1,2 +1,3 @@
 ﻿  application.cpp
+C:\Users\olive\Documents\Portfolio\AStar\AStar\application.cpp(191): warning C4715: 'Application::FindGridSquareCollision': not all control paths return a value
   AStar.vcxproj -> C:\Users\olive\Documents\Portfolio\AStar\AStar\Debug\AStar.exe

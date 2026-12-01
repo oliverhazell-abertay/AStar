@@ -15,16 +15,18 @@ typedef pair<int, Pair> pPair;
 class Application
 {
 public:
-	void Init(sf::RenderWindow*);
+	Application();
+	void Init(sf::RenderWindow*, sf::RenderWindow*);
 	void CleanUp();
 	int Update();
 	void Render();
 	void InitGrid();
-	void FindGridSquareCollision(sf::RenderWindow*, int);
+	Node* FindGridSquareCollision(sf::RenderWindow*);
 	bool FindPath();
-	void ColourPath(); 
-
-
+	void ColourPath();
+	std::string TileTypeToString(TileType type);
+	// Placing nodes
+	TileType currentTileType;
 	// Grid consts
 	const static int gridWidth = 19;
 	const static int gridHeight = 11;
@@ -40,7 +42,11 @@ public:
 	bool closedNodes[gridWidth][gridHeight];
 	// Grid array
 	Node grid[gridWidth][gridHeight];
+	// Debug text
+	sf::Text debugLine1;
+	sf::Text debugLine2;
 	// SFML
 	sf::RenderWindow* window;
+	sf::RenderWindow* debugWindow;
 	sf::Font myFont;
 };

@@ -7,12 +7,20 @@
 #define ORTH_COST 10
 #define DIAG_COST 14
 
-void Application::Init(sf::RenderWindow* wind)
+Application::Application()
+{
+
+}
+
+void Application::Init(sf::RenderWindow* wind, sf::RenderWindow* debugWind)
 {
     window = wind;
+    debugWindow = debugWind;
     myFont.loadFromFile("C:\\Users\\olive\\Documents\\Portfolio\\AStar\\AStar\\Fonts\\OpenSans-Light.ttf");
     // Init grid
     InitGrid();
+
+    currentTileType = TileType::obstacle;
 }
 
 void Application::CleanUp()
@@ -57,7 +65,6 @@ int Application::Update()
                         {
                             cout << "Returned false!\n";
                         }
-                            
                         auto end = chrono::system_clock::now();
                         auto elasped = chrono::duration_cast<chrono::milliseconds>(end - start);
                         cout << elasped.count() << '\n';
@@ -67,28 +74,30 @@ int Application::Update()
             }
             // R - Reset grid
             if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
+            {
                 InitGrid();
+            }
             // Left Mouse button - Assign start node
             if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
             {
-                FindGridSquareCollision(window, 0);
+                startNode = FindGridSquareCollision(window);
             }
             // Right Mouse button - Assign end node
             if (sf::Mouse::isButtonPressed(sf::Mouse::Right))
             {
-                FindGridSquareCollision(window, 1);
+                endNode = FindGridSquareCollision(window);
             }
             // Middle Mouse button - Assign obstacle
             if (sf::Mouse::isButtonPressed(sf::Mouse::Middle))
             {
-                FindGridSquareCollision(window, 2);
+                FindGridSquareCollision(window)->SetType(TileType::obstacle);
             }
         }
         // Update nodes
         for (int i = 0; i < gridWidth; i++)
         {
             for (int j = 0; j < gridHeight; j++)
-            {
+            {            
                 grid[i][j].Update(startNode, endNode);
             }
         }
@@ -101,6 +110,7 @@ int Application::Update()
 
 void Application::Render()
 {
+    // Main render
     window->clear();
     // Draw grid
     for (int i = 0; i < gridWidth; i++)
@@ -111,6 +121,16 @@ void Application::Render()
         }
     }
     window->display();
+
+    // Debug render
+    debugWindow->clear();
+        sf::Text text;
+        text.setFont(myFont);
+        text.setString("Current Node: " + TileTypeToString(currentTileType));
+        text.setFillColor(sf::Color::White);
+        text.setPosition(sf::Vector2f(0.0f, 0.0f));
+        debugWindow->draw(text);
+    debugWindow->display();
 }
 
 void Application::InitGrid()
@@ -120,10 +140,10 @@ void Application::InitGrid()
         for (int j = 0; j < gridHeight; j++)
         {
             // Variables
-            grid[i][j].Init(sf::Vector2f(shapeWidth * i, shapeHeight * j), sf::Vector2f(shapeWidth, shapeHeight), sf::Vector2i(i, j), &myFont);
+            grid[i][j].Init(sf::Vector2f(shapeWidth * i, shapeHeight * j), sf::Vector2f(shapeWidth, shapeHeight), sf::Vector2i(i, j), &myFont, TileType::blank);
             grid[i][j].shape.setFillColor(sf::Color::White);
             grid[i][j].shape.setOutlineColor(sf::Color::Black);
-            grid[i][j].shape.setOutlineThickness(5.0f);
+            grid[i][j].shape.setOutlineThickness(4.0f);
             // Neighbours
             // North
             if (j > 0)
@@ -153,7 +173,7 @@ void Application::InitGrid()
     }
 }
 
-void Application::FindGridSquareCollision(sf::RenderWindow* window, int nodeType)
+Node* Application::FindGridSquareCollision(sf::RenderWindow* window)
 {
     auto mouse_pos = sf::Mouse::getPosition(*window); // Mouse position relative to the window
     auto translated_pos = window->mapPixelToCoords(mouse_pos); // Mouse position translated into world coordinates
@@ -164,18 +184,7 @@ void Application::FindGridSquareCollision(sf::RenderWindow* window, int nodeType
         {
             if (grid[i][j].shape.getGlobalBounds().contains(translated_pos))
             {
-                // If left clicked, make start node
-                if (nodeType == 0)
-                    startNode = &grid[i][j];
-                // If right clicked, make end node
-                else if (nodeType == 1)
-                    endNode = &grid[i][j];
-                // If middle clicked, make obstacle
-                else if (nodeType == 2)
-                    grid[i][j].obstacle = true;
-                // If none of the above, throw error
-                else if (nodeType > 2 || nodeType < 0)
-                    cout << "Node type is outside bounds!";
+                return &grid[i][j];
             }
         }
     }
@@ -307,4 +316,30 @@ void Application::ColourPath()
         currentNode->shape.setFillColor(sf::Color::Blue);
         currentNode = &grid[currentNode->parentX][currentNode->parentY];
     }
+}
+
+std::string Application::TileTypeToString(TileType type)
+{
+    std::string outputStr;
+    // Check which type it is and return string version
+    switch(type)
+    {
+        case TileType::blank:
+            outputStr = "Blank";
+            break;
+        case TileType::pellet:
+            outputStr = "Pellet";
+            break;
+        case TileType::power:
+            outputStr = "Power";
+            break;
+        case TileType::obstacle:
+            outputStr = "Obstacle";
+            break;
+        default:
+            outputStr = "ERROR OUTPUT";
+            break;
+    }
+
+    return outputStr;
 }

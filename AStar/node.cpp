@@ -4,8 +4,9 @@ Node::Node()
 {
 }
 
-void Node::Init(sf::Vector2f initWorldPos, sf::Vector2f initSize, sf::Vector2i gridPosition, sf::Font* myFont)
+void Node::Init(sf::Vector2f initWorldPos, sf::Vector2f initSize, sf::Vector2i gridPosition, sf::Font* myFont, TileType initType)
 {
+	// Init values
 	worldPos = initWorldPos;
 	size = initSize;
 	gridPos = gridPosition;
@@ -36,6 +37,8 @@ void Node::Init(sf::Vector2f initWorldPos, sf::Vector2f initSize, sf::Vector2i g
 	tempPos.x = worldPos.x + (size.x * 0.3f);
 	tempPos.y = worldPos.y + (size.y * 0.5f);
 	fCostText.setPosition(sf::Vector2f(tempPos));
+	// Init type
+	SetType(initType);
 }
 
 void Node::Update(Node* startNode, Node* endNode)
@@ -148,7 +151,7 @@ int Node::CalculateH(Node* endNode)
 	// Set hCost
 	hCost = (greaterDistance - diagonalsNum) * 10 + (diagonalsNum * 14);
 	// Update text for render
-	gCostText.setString(std::to_string(gCost));
+	hCostText.setString(std::to_string(gCost));
 
 	return (greaterDistance - diagonalsNum) * 10 + (diagonalsNum * 14);
 }
@@ -161,4 +164,29 @@ int Node::CalculateF()
 	gCostText.setString(std::to_string(gCost));
 	fCostText.setString(std::to_string(fCost));
 	return gCost + hCost;
+}
+
+void Node::SetType(TileType nextType)
+{
+	// Change tile visual based on next type
+	switch (nextType)
+	{
+	case TileType::blank:
+		fCostText.setString("B");
+		break;
+	case TileType::pellet:
+		fCostText.setString("p");
+		break;
+	case TileType::power:
+		fCostText.setString("P");
+		break;
+	case TileType::obstacle:
+		fCostText.setString("O");
+		break;
+	default:
+		fCostText.setString("E");
+		break;
+	}
+	// Set type to new type
+	type = nextType;
 }
