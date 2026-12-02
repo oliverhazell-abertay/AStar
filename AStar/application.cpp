@@ -12,15 +12,12 @@ Application::Application()
 
 }
 
-void Application::Init(sf::RenderWindow* wind, sf::RenderWindow* debugWind)
+void Application::Init(sf::RenderWindow* wind)
 {
     window = wind;
-    debugWindow = debugWind;
     myFont.loadFromFile("C:\\Users\\olive\\Documents\\Portfolio\\AStar\\AStar\\Fonts\\OpenSans-Light.ttf");
     // Init grid
     InitGrid();
-
-    currentTileType = TileType::obstacle;
 }
 
 void Application::CleanUp()
@@ -39,60 +36,7 @@ int Application::Update()
 {
     while (window->isOpen())
     {
-        // Input
-        window->setKeyRepeatEnabled(false);
-        sf::Event event;
-        while (window->pollEvent(event))
-        {
-            if (event.type == sf::Event::Closed)
-                window->close();
-            // ESC - Close window
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
-                window->close();
-            // Space bar - Find path between nodes
-            if (event.type == sf::Event::KeyReleased)
-            {
-                if (event.key.code == sf::Keyboard::Space)
-                {
-                    if (startNode && endNode)
-                    {
-                        auto start = chrono::system_clock::now();
-                        if (FindPath())
-                        {
-                            cout << "Path found!\n";
-                        }
-                        else
-                        {
-                            cout << "Returned false!\n";
-                        }
-                        auto end = chrono::system_clock::now();
-                        auto elasped = chrono::duration_cast<chrono::milliseconds>(end - start);
-                        cout << elasped.count() << '\n';
-                        ColourPath();
-                    }
-                }
-            }
-            // R - Reset grid
-            if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
-            {
-                InitGrid();
-            }
-            // Left Mouse button - Assign start node
-            if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
-            {
-                startNode = FindGridSquareCollision(window);
-            }
-            // Right Mouse button - Assign end node
-            if (sf::Mouse::isButtonPressed(sf::Mouse::Right))
-            {
-                endNode = FindGridSquareCollision(window);
-            }
-            // Middle Mouse button - Assign obstacle
-            if (sf::Mouse::isButtonPressed(sf::Mouse::Middle))
-            {
-                FindGridSquareCollision(window)->SetType(TileType::obstacle);
-            }
-        }
+        HandleInput();
         // Update nodes
         for (int i = 0; i < gridWidth; i++)
         {
@@ -108,6 +52,60 @@ int Application::Update()
     return 0;
 }
 
+void Application::HandleInput()
+{
+    // Input
+    window->setKeyRepeatEnabled(false);
+    sf::Event event;
+    while (window->pollEvent(event))
+    {
+        if (event.type == sf::Event::Closed)
+            window->close();
+        // ESC - Close window
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape))
+            window->close();
+        // Space bar - Find path between nodes
+        if (event.type == sf::Event::KeyReleased)
+        {
+            if (event.key.code == sf::Keyboard::Space)
+            {
+                if (startNode && endNode)
+                {
+                    if (FindPath())
+                    {
+                        cout << "Path found!\n";
+                    }
+                    else
+                    {
+                        cout << "Returned false!\n";
+                    }
+                    ColourPath();
+                }
+            }
+        }
+        // R - Reset grid
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::R))
+        {
+            InitGrid();
+        }
+        // Left Mouse button - Assign start node
+        if (sf::Mouse::isButtonPressed(sf::Mouse::Left))
+        {
+            startNode = FindGridSquareCollision(window);
+        }
+        // Right Mouse button - Assign end node
+        if (sf::Mouse::isButtonPressed(sf::Mouse::Right))
+        {
+            endNode = FindGridSquareCollision(window);
+        }
+        // Middle Mouse button - Assign obstacle
+        if (sf::Mouse::isButtonPressed(sf::Mouse::Middle))
+        {
+            FindGridSquareCollision(window)->SetType(TileType::obstacle);
+        }
+    }
+}
+
 void Application::Render()
 {
     // Main render
@@ -121,16 +119,6 @@ void Application::Render()
         }
     }
     window->display();
-
-    // Debug render
-    debugWindow->clear();
-        sf::Text text;
-        text.setFont(myFont);
-        text.setString("Current Node: " + TileTypeToString(currentTileType));
-        text.setFillColor(sf::Color::White);
-        text.setPosition(sf::Vector2f(0.0f, 0.0f));
-        debugWindow->draw(text);
-    debugWindow->display();
 }
 
 void Application::InitGrid()
@@ -188,6 +176,7 @@ Node* Application::FindGridSquareCollision(sf::RenderWindow* window)
             }
         }
     }
+    return nullptr;
 }
 
 bool Application::FindPath()
@@ -316,30 +305,4 @@ void Application::ColourPath()
         currentNode->shape.setFillColor(sf::Color::Blue);
         currentNode = &grid[currentNode->parentX][currentNode->parentY];
     }
-}
-
-std::string Application::TileTypeToString(TileType type)
-{
-    std::string outputStr;
-    // Check which type it is and return string version
-    switch(type)
-    {
-        case TileType::blank:
-            outputStr = "Blank";
-            break;
-        case TileType::pellet:
-            outputStr = "Pellet";
-            break;
-        case TileType::power:
-            outputStr = "Power";
-            break;
-        case TileType::obstacle:
-            outputStr = "Obstacle";
-            break;
-        default:
-            outputStr = "ERROR OUTPUT";
-            break;
-    }
-
-    return outputStr;
 }

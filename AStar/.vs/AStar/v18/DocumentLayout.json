@@ -7,6 +7,10 @@
       "RelativeMoniker": "D:0:0:{7884AA43-7B38-4312-8F12-4E38F1266B65}|AStar.vcxproj|solutionrelative:application.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{7884AA43-7B38-4312-8F12-4E38F1266B65}|AStar.vcxproj|C:\\Users\\olive\\Documents\\Portfolio\\AStar\\AStar\\AStar.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{7884AA43-7B38-4312-8F12-4E38F1266B65}|AStar.vcxproj|solutionrelative:AStar.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{7884AA43-7B38-4312-8F12-4E38F1266B65}|AStar.vcxproj|C:\\Users\\olive\\Documents\\Portfolio\\AStar\\AStar\\application.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{7884AA43-7B38-4312-8F12-4E38F1266B65}|AStar.vcxproj|solutionrelative:application.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
@@ -18,17 +22,31 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "AStar.cpp",
+              "DocumentMoniker": "C:\\Users\\olive\\Documents\\Portfolio\\AStar\\AStar\\AStar.cpp",
+              "RelativeDocumentMoniker": "AStar.cpp",
+              "ToolTip": "C:\\Users\\olive\\Documents\\Portfolio\\AStar\\AStar\\AStar.cpp",
+              "RelativeToolTip": "AStar.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2026-12-02T18:05:13.309Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
               "Title": "application.h",
               "DocumentMoniker": "C:\\Users\\olive\\Documents\\Portfolio\\AStar\\AStar\\application.h",
               "RelativeDocumentMoniker": "application.h",
               "ToolTip": "C:\\Users\\olive\\Documents\\Portfolio\\AStar\\AStar\\application.h",
               "RelativeToolTip": "application.h",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAABcAAAAwAAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABQAAAAUAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2026-12-01T17:24:18.677Z",
               "EditorCaption": "",
@@ -42,7 +60,7 @@
               "RelativeDocumentMoniker": "application.cpp",
               "ToolTip": "C:\\Users\\olive\\Documents\\Portfolio\\AStar\\AStar\\application.cpp",
               "RelativeToolTip": "application.cpp",
-              "ViewState": "AgIAAGwAAAAAAAAAAAAAAIAAAABNAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFEAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
               "WhenOpened": "2026-12-01T17:13:01.848Z",
               "EditorCaption": "",

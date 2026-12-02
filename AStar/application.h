@@ -1,7 +1,6 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include "node.h"
-#include "priorityQueue.h"
 #include <list>
 #include <set>
 #define WINDOW_WIDTH 1600
@@ -16,17 +15,15 @@ class Application
 {
 public:
 	Application();
-	void Init(sf::RenderWindow*, sf::RenderWindow*);
+	void Init(sf::RenderWindow*);
 	void CleanUp();
 	int Update();
+	void HandleInput();
 	void Render();
 	void InitGrid();
 	Node* FindGridSquareCollision(sf::RenderWindow*);
 	bool FindPath();
 	void ColourPath();
-	std::string TileTypeToString(TileType type);
-	// Placing nodes
-	TileType currentTileType;
 	// Grid consts
 	const static int gridWidth = 19;
 	const static int gridHeight = 11;
@@ -42,11 +39,7 @@ public:
 	bool closedNodes[gridWidth][gridHeight];
 	// Grid array
 	Node grid[gridWidth][gridHeight];
-	// Debug text
-	sf::Text debugLine1;
-	sf::Text debugLine2;
 	// SFML
 	sf::RenderWindow* window;
-	sf::RenderWindow* debugWindow;
 	sf::Font myFont;
 };
