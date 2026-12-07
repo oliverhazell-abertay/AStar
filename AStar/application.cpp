@@ -101,7 +101,7 @@ void Application::HandleInput()
         // Middle Mouse button - Assign obstacle
         if (sf::Mouse::isButtonPressed(sf::Mouse::Middle))
         {
-            FindGridSquareCollision(window)->SetType(TileType::obstacle);
+            FindGridSquareCollision(window)->obstacle = true;
         }
     }
 }
@@ -128,7 +128,7 @@ void Application::InitGrid()
         for (int j = 0; j < gridHeight; j++)
         {
             // Variables
-            grid[i][j].Init(sf::Vector2f(shapeWidth * i, shapeHeight * j), sf::Vector2f(shapeWidth, shapeHeight), sf::Vector2i(i, j), &myFont, TileType::blank);
+            grid[i][j].Init(sf::Vector2f(shapeWidth * i, shapeHeight * j), sf::Vector2f(shapeWidth, shapeHeight), sf::Vector2i(i, j), &myFont);
             grid[i][j].shape.setFillColor(sf::Color::White);
             grid[i][j].shape.setOutlineColor(sf::Color::Black);
             grid[i][j].shape.setOutlineThickness(4.0f);
