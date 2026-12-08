@@ -183,7 +183,7 @@ bool Application::FindPath()
 {
     // Add start node to open
     startNode->CalculateF();
-    openNodes.insert(make_pair(startNode->GetFCost(), make_pair(startNode->gridPos.x, startNode->gridPos.y)));
+    openNodes.push(make_pair(startNode->GetFCost(), startNode->gridPos));
     Node* currentNode;
     bool pathFound = false;
     // Init closed list 
@@ -204,13 +204,12 @@ bool Application::FindPath()
             return pathFound;
         }
         // Take node with lowest f cost
-        pPair p = *openNodes.begin();
-        int i = p.second.first;
-        int j = p.second.second;
-        currentNode = &grid[i][j];
+        Pair currentNodePair = openNodes.top();
+        currentNode = &grid[currentNodePair.second.x][currentNodePair.second.y];
+        currentNode->shape.setFillColor(sf::Color::Yellow);
         // Remove from open, add to closed
-        openNodes.erase(openNodes.begin());
-        closedNodes[i][j] = true;
+        openNodes.pop();
+        closedNodes[currentNodePair.second.x][currentNodePair.second.x] = true;
         // If current node is the target node, path found
         if (currentNode == endNode)
         {
@@ -221,74 +220,14 @@ bool Application::FindPath()
         {
             // Calculate distance to each neighbour node
             // Orthogonal neighbours
-            for (auto& it : currentNode->neighboursOrth)
+            for (auto& neighbourOrth : currentNode->neighboursOrth)
             {
-                Node* examNode = &grid[it.x][it.y];
-                // If neighbour isn't an obstacle or in closed list
-                if (!examNode->obstacle && !closedNodes[it.x][it.y])
-                {
-                    // If neighbour isn't in open, add to open and make parent
-                    if (examNode->GetFCost() == -1)
-                    {
-                        // Calculate values
-                        examNode->SetGCost(currentNode->GetGCost() + ORTH_COST);
-                        examNode->CalculateH(endNode);
-                        examNode->CalculateF();
-                        // Add parent to currentnode
-                        examNode->parentX = currentNode->gridPos.x;
-                        examNode->parentY = currentNode->gridPos.y;
-                        // Add to open list
-                        pPair tempPair = make_pair(examNode->GetFCost(), make_pair(examNode->gridPos.x, examNode->gridPos.y));
-                        openNodes.insert(tempPair);
-                    }
-                    // If neighbour is already on open list, check if current node is better path
-                    else
-                    {
-                        // If path to current node is better than original g cost, set parent to current
-                        if (examNode->GetGCost() > currentNode->GetGCost() + ORTH_COST)
-                        {
-                            examNode->SetGCost(currentNode->GetGCost() + ORTH_COST);
-                            examNode->CalculateF();
-                            examNode->parentX = currentNode->gridPos.x;
-                            examNode->parentY = currentNode->gridPos.y;
-                        }
-                    }
-                }
+                CalculateNeighbourDistance(neighbourOrth, currentNode, ORTH_COST);
             }
             // Diagonal neighbours
-            for (auto it : currentNode->neighboursDiag)
+            for (auto neighbourDiag : currentNode->neighboursDiag)
             {
-                Node* examNode = &grid[it.x][it.y];
-                // If neighbour isn't an obstacle or in closed list
-                if (!examNode->obstacle && !closedNodes[it.x][it.y])
-                {
-                    // If neighbour isn't in open, add to open and make parent
-                    if (examNode->GetFCost() == -1)
-                    {
-                        // Calculate values
-                        examNode->SetGCost(currentNode->GetGCost() + DIAG_COST);
-                        examNode->CalculateH(endNode);
-                        examNode->CalculateF();
-                        // Add parent to currentnode
-                        examNode->parentX = currentNode->gridPos.x;
-                        examNode->parentY = currentNode->gridPos.y;
-                        // Add to open list
-                        pPair tempPair = make_pair(examNode->GetFCost(), make_pair(examNode->gridPos.x, examNode->gridPos.y));
-                        openNodes.insert(tempPair);
-                    }
-                    // If neighbour is already on open list, check if current node is better path
-                    else
-                    {
-                        // If path to current node is better than original g cost, set parent to current
-                        if (examNode->GetGCost() > currentNode->GetGCost() + DIAG_COST)
-                        {
-                            examNode->SetGCost(currentNode->GetGCost() + DIAG_COST);
-                            examNode->CalculateF();
-                            examNode->parentX = currentNode->gridPos.x;
-                            examNode->parentY = currentNode->gridPos.y;
-                        }
-                    }
-                }
+               
             }
         }
     }
@@ -303,6 +242,55 @@ void Application::ColourPath()
     while (currentNode != startNode)
     {
         currentNode->shape.setFillColor(sf::Color::Blue);
-        currentNode = &grid[currentNode->parentX][currentNode->parentY];
+        currentNode = &grid[currentNode->parentGridPos.x][currentNode->parentGridPos.y];
     }
+}
+
+void Application::CalculateNeighbourDistance(sf::Vector2i examGridPos, Node* currentNode, int moveCost)
+{
+    Node* examNode = &grid[examGridPos.x][examGridPos.y];
+    // If neighbour isn't an obstacle or in closed list
+    if (!examNode->obstacle && !closedNodes[examGridPos.x][examGridPos.y])
+    {
+        // If neighbour isn't in open, add to open and make parent
+        if (examNode->GetFCost() == -1)
+        {
+            // Calculate values        
+            examNode->SetFCost(CalculateFCost(examNode->gridPos));
+            // Add parent to currentnode
+            examNode->parentGridPos = currentNode->gridPos;
+            // Add to open list
+            Pair tempPair = make_pair(examNode->GetFCost(), examNode->gridPos);
+            openNodes.push(tempPair);
+        }
+    }
+}
+
+int Application::CalculateFCost(sf::Vector2i currentGridPos)
+{
+    int gCost = CalculateManhattanDistance(currentGridPos, startNode->gridPos);
+    int hCost = CalculateManhattanDistance(currentGridPos, endNode->gridPos);
+
+    return gCost + hCost;
+}
+
+int Application::CalculateManhattanDistance(sf::Vector2i startGridPos, sf::Vector2i endGridPos)
+{
+    // x distance
+    int xDistance = abs(startGridPos.x - endGridPos.x);
+    // y distance
+    int yDistance = abs(startGridPos.y - endGridPos.y);
+    // Work out which distance is larger
+    int greaterDistance;
+    if (xDistance != yDistance)
+        greaterDistance = xDistance > yDistance ? xDistance : yDistance;
+    else
+        greaterDistance = xDistance;
+    // Work out number of diagonals
+    int diagonalsNum = greaterDistance - abs(xDistance - yDistance);
+
+    //// Set hCost
+    //int hCost = (greaterDistance - diagonalsNum) * ORTH_COST + (diagonalsNum * DIAG_COST);
+    int cost = (xDistance + yDistance) * ORTH_COST;
+    return (cost);
 }

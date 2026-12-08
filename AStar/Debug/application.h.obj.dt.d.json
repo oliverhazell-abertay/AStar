@@ -205,7 +205,9 @@
             "c:\\users\\olive\\documents\\portfolio\\c++ libraries\\sfml-2.5.1\\include\\sfml\\graphics\\vertexbuffer.hpp",
             "c:\\users\\olive\\documents\\portfolio\\astar\\astar\\node.h",
             "c:\\program files (x86)\\microsoft visual studio\\2019\\community\\vc\\tools\\msvc\\14.29.30133\\include\\list",
-            "c:\\program files (x86)\\microsoft visual studio\\2019\\community\\vc\\tools\\msvc\\14.29.30133\\include\\set"
+            "c:\\program files (x86)\\microsoft visual studio\\2019\\community\\vc\\tools\\msvc\\14.29.30133\\include\\set",
+            "c:\\program files (x86)\\microsoft visual studio\\2019\\community\\vc\\tools\\msvc\\14.29.30133\\include\\queue",
+            "c:\\program files (x86)\\microsoft visual studio\\2019\\community\\vc\\tools\\msvc\\14.29.30133\\include\\deque"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []

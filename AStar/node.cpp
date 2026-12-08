@@ -43,8 +43,8 @@ void Node::Update(Node* startNode, Node* endNode)
 {
 	shape.setSize(size);
 	shape.setPosition(worldPos);
-	// Clear colour
-	//shape.setFillColor(sf::Color::White);
+	
+	fCostText.setString(std::to_string(fCost));
 
 	// If this is the start node, colour green
 	if (startNode)
@@ -149,7 +149,7 @@ int Node::CalculateH(Node* endNode)
 	// Set hCost
 	hCost = (greaterDistance - diagonalsNum) * 10 + (diagonalsNum * 14);
 	// Update text for render
-	hCostText.setString(std::to_string(gCost));
+	hCostText.setString(std::to_string(hCost));
 
 	return (greaterDistance - diagonalsNum) * 10 + (diagonalsNum * 14);
 }

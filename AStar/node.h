@@ -17,13 +17,13 @@ public:
 	int GetFCost() { return fCost; }
 	int GetGCost() { return gCost; }
 	int GetHCost() { return hCost; }
-	inline void SetGCost(int nextG) { gCost = nextG; }
+	inline void SetFCost(int nextF) { fCost = nextF; }
 	inline void SetWorldPos(sf::Vector2f nextWorldPos) { worldPos = nextWorldPos; }
 	inline void SetSize(sf::Vector2f nextSize) { size = nextSize; }
 	// Neighbours 
 	std::vector<sf::Vector2i> neighboursOrth;
 	std::vector<sf::Vector2i> neighboursDiag;
-	int parentX, parentY;
+	sf::Vector2i parentGridPos;
 	// Shape
 	sf::RectangleShape shape;
 	// Font

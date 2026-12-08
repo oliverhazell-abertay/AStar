@@ -3,13 +3,21 @@
 #include "node.h"
 #include <list>
 #include <set>
+#include <queue>
 #define WINDOW_WIDTH 1600
 #define WINDOW_HEIGHT 900
 
 using namespace std;
 
-typedef pair<int, int> Pair;
-typedef pair<int, Pair> pPair;
+typedef pair<int, sf::Vector2i> Pair;
+
+struct comparePairs
+{
+	bool operator()(Pair a, Pair b)
+	{
+		return a.first > b.first;
+	}
+};
 
 class Application
 {
@@ -24,6 +32,10 @@ public:
 	Node* FindGridSquareCollision(sf::RenderWindow*);
 	bool FindPath();
 	void ColourPath();
+	void CalculateNeighbourDistance(sf::Vector2i, Node*, int);
+	int CalculateFCost(sf::Vector2i);
+	int CalculateManhattanDistance(sf::Vector2i, sf::Vector2i);
+	int CalculateHCost(sf::Vector2i, sf::Vector2i);
 	// Grid consts
 	const static int gridWidth = 19;
 	const static int gridHeight = 11;
@@ -35,7 +47,7 @@ public:
 	Node* startNode;
 	Node* endNode;
 	// Open and closed lists
-	set <pPair> openNodes;
+	priority_queue<Pair, vector<Pair>, comparePairs> openNodes;
 	bool closedNodes[gridWidth][gridHeight];
 	// Grid array
 	Node grid[gridWidth][gridHeight];
